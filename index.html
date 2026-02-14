@@ -1,0 +1,864 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Object D’art — Fine Jewelry</title>
+
+  <style>
+    :root{
+      --bg:#fbfaf7;
+      --ink:#101010;
+      --muted:#666;
+      --card:#ffffff;
+      --line:rgba(0,0,0,.10);
+      --shadow: 0 12px 34px rgba(0,0,0,.07);
+      --radius: 22px;
+      --max: 1280px;
+    }
+    *{ box-sizing:border-box }
+    html,body{ height:100% }
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+      background:var(--bg);
+      color:var(--ink);
+      font-size:16px;
+      letter-spacing:.15px;
+    }
+    a{ color:inherit; text-decoration:none }
+    button, input{ font:inherit }
+    .wrap{ max-width:var(--max); margin:0 auto; padding:0 22px }
+
+    /* Top Bar */
+    .topbar{
+      position:sticky; top:0; z-index:50;
+      background:rgba(251,250,247,.86);
+      backdrop-filter:saturate(120%) blur(10px);
+      border-bottom:1px solid var(--line);
+    }
+    .nav{
+      display:flex; align-items:center; justify-content:space-between;
+      padding:16px 0;
+      gap:16px;
+    }
+    .brand{
+      display:flex; align-items:center; gap:12px;
+      text-transform:uppercase;
+      letter-spacing:.18em;
+      font-weight:700;
+      font-size:13px;
+    }
+    .mark{
+      width:34px; height:34px; border-radius:12px;
+      border:1px solid var(--line);
+      background:linear-gradient(180deg,#fff,#f5efe6);
+      display:grid; place-items:center;
+      box-shadow: 0 10px 24px rgba(0,0,0,.06);
+    }
+    .navlinks{
+      display:flex; gap:18px; align-items:center;
+      color:var(--muted);
+      font-size:14px;
+    }
+    .navlinks a{
+      padding:10px 12px;
+      border-radius:999px;
+    }
+    .navlinks a:hover{
+      background:rgba(0,0,0,.04);
+      color:var(--ink);
+    }
+    .actions{ display:flex; gap:10px; align-items:center; }
+    .pill{
+      border:1px solid var(--line);
+      background:rgba(255,255,255,.75);
+      border-radius:999px;
+      padding:12px 14px;
+      font-size:14px;
+      display:flex; gap:10px; align-items:center;
+      cursor:pointer;
+    }
+    .pill:hover{ background:#fff }
+    .count{
+      min-width:20px; height:20px; border-radius:10px;
+      display:grid; place-items:center;
+      border:1px solid var(--line);
+      font-size:12px;
+      color:var(--muted);
+      background:#fff;
+    }
+
+    /* Hero */
+    .hero{ padding:78px 0 34px; }
+    .heroGrid{
+      display:grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap:22px;
+      align-items:stretch;
+    }
+    .heroCard{
+      background:linear-gradient(180deg,#fff, #f7f2ea);
+      border:1px solid var(--line);
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+      padding:40px;
+      position:relative;
+      overflow:hidden;
+      min-height:320px;
+    }
+    .kicker{
+      font-size:12px;
+      letter-spacing:.26em;
+      text-transform:uppercase;
+      color:var(--muted);
+    }
+    h1{
+      margin:14px 0 12px;
+      font-size:56px;
+      line-height:1.02;
+      letter-spacing:-.03em;
+    }
+    .sub{
+      margin:0;
+      color:var(--muted);
+      max-width:58ch;
+      line-height:1.75;
+      font-size:15px;
+    }
+    .ctaRow{
+      margin-top:18px;
+      display:flex; gap:12px; flex-wrap:wrap;
+    }
+    .btn{
+      border-radius:999px;
+      border:1px solid var(--line);
+      padding:13px 16px;
+      background:#fff;
+      cursor:pointer;
+      font-size:14px;
+    }
+    .btn.primary{
+      background:var(--ink);
+      color:#fff;
+      border-color:transparent;
+    }
+    .btn.primary:hover{ opacity:.92 }
+    .btn:hover{ background:rgba(0,0,0,.03) }
+
+    .heroArt{
+      position:absolute; right:-70px; bottom:-70px;
+      width:260px; height:260px; border-radius:70px;
+      border:1px solid rgba(0,0,0,.06);
+      background:
+        radial-gradient(circle at 30% 30%, rgba(0,0,0,.10), transparent 55%),
+        linear-gradient(180deg,#fff, #f4efe6);
+      transform:rotate(18deg);
+      box-shadow: 0 18px 55px rgba(0,0,0,.12);
+    }
+
+    .sideCard{
+      background:#fff;
+      border:1px solid var(--line);
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+      padding:28px;
+      display:flex;
+      flex-direction:column;
+      gap:16px;
+    }
+    .searchRow{ display:flex; gap:10px; }
+    .search{
+      flex:1;
+      border-radius:999px;
+      border:1px solid var(--line);
+      padding:13px 16px;
+      font-size:14px;
+      outline:none;
+      background:#fff;
+    }
+    .filters{
+      display:flex; gap:10px; flex-wrap:wrap;
+    }
+    .chip{
+      border:1px solid var(--line);
+      background:rgba(0,0,0,.02);
+      padding:10px 12px;
+      border-radius:999px;
+      font-size:13px;
+      color:var(--muted);
+      cursor:pointer;
+      user-select:none;
+    }
+    .chip[data-active="true"]{
+      background:rgba(0,0,0,.92);
+      color:#fff;
+      border-color:transparent;
+    }
+
+    /* Section */
+    .sectionHead{
+      display:flex; align-items:end; justify-content:space-between;
+      gap:14px;
+      padding:22px 0 14px;
+    }
+    .sectionHead h2{
+      margin:0;
+      font-size:18px;
+      letter-spacing:.14em;
+      text-transform:uppercase;
+    }
+    .sectionHead p{
+      margin:0;
+      color:var(--muted);
+      font-size:14px;
+      line-height:1.6;
+    }
+
+    /* Product Grid */
+    .grid{
+      display:grid;
+      grid-template-columns: repeat(3, minmax(0,1fr));
+      gap:18px;
+      padding-bottom:60px;
+    }
+    .card{
+      background:var(--card);
+      border:1px solid var(--line);
+      border-radius:var(--radius);
+      overflow:hidden;
+      box-shadow: 0 10px 26px rgba(0,0,0,.06);
+      transition: transform .18s ease, box-shadow .18s ease;
+      cursor:pointer;
+    }
+    .card:hover{
+      transform: translateY(-3px);
+      box-shadow: 0 18px 40px rgba(0,0,0,.10);
+    }
+    .img{
+      aspect-ratio: 4 / 3;
+      background:linear-gradient(180deg,#fff, #f5f0e8);
+      border-bottom:1px solid var(--line);
+      padding:12px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+    }
+    .img img{
+      width:100%;
+      height:100%;
+      object-fit:contain;
+      border-radius:16px;
+    }
+    .body{
+      padding:16px 16px 18px;
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+    }
+    .name{
+      font-size:13px;
+      letter-spacing:.16em;
+      text-transform:uppercase;
+      line-height:1.45;
+      margin:0;
+    }
+    .meta{
+      display:flex; justify-content:space-between; align-items:center; gap:10px;
+      color:var(--muted);
+      font-size:14px;
+    }
+    .price{
+      color:var(--ink);
+      font-weight:700;
+      letter-spacing:.02em;
+    }
+
+    /* Drawer */
+    .overlay{
+      position:fixed; inset:0;
+      background:rgba(0,0,0,.35);
+      opacity:0; pointer-events:none;
+      transition:opacity .18s ease;
+      z-index:70;
+    }
+    .overlay.show{ opacity:1; pointer-events:auto }
+    .drawer{
+      position:fixed; top:0; right:0; height:100%;
+      width:min(460px, 92vw);
+      background:#fff;
+      border-left:1px solid var(--line);
+      box-shadow: -18px 0 60px rgba(0,0,0,.14);
+      transform: translateX(102%);
+      transition: transform .22s ease;
+      z-index:80;
+      display:flex; flex-direction:column;
+    }
+    .drawer.show{ transform:translateX(0) }
+    .drawerHead{
+      padding:18px;
+      border-bottom:1px solid var(--line);
+      display:flex; align-items:center; justify-content:space-between;
+    }
+    .drawerHead strong{
+      letter-spacing:.16em;
+      text-transform:uppercase;
+      font-size:13px;
+    }
+    .x{
+      border:1px solid var(--line);
+      background:#fff;
+      width:40px; height:40px;
+      border-radius:999px;
+      cursor:pointer;
+    }
+    .cartList{
+      padding:12px 18px;
+      overflow:auto;
+      flex:1;
+      display:flex;
+      flex-direction:column;
+      gap:12px;
+    }
+    .cartItem{
+      border:1px solid var(--line);
+      border-radius:16px;
+      padding:12px;
+      display:flex;
+      gap:12px;
+      align-items:flex-start;
+      background:#fff;
+    }
+    .mini{
+      width:80px; height:64px;
+      border-radius:14px;
+      border:1px solid var(--line);
+      background:linear-gradient(180deg,#fff, #f5f0e8);
+      overflow:hidden;
+      display:flex; align-items:center; justify-content:center;
+      flex:0 0 auto;
+    }
+    .mini img{ width:100%; height:100%; object-fit:contain; }
+    .ciMain{ flex:1; display:flex; flex-direction:column; gap:8px }
+    .ciMain .t{
+      font-size:12px;
+      letter-spacing:.14em;
+      text-transform:uppercase;
+      line-height:1.35;
+    }
+    .ciMain .s{ color:var(--muted); font-size:14px; }
+    .ciRow{ display:flex; justify-content:space-between; align-items:center; gap:12px; }
+    .qty{
+      display:flex; gap:8px; align-items:center;
+      border:1px solid var(--line);
+      border-radius:999px;
+      padding:8px 10px;
+    }
+    .qty button{
+      width:30px; height:30px;
+      border-radius:999px;
+      border:1px solid var(--line);
+      background:#fff;
+      cursor:pointer;
+    }
+    .drawerFoot{
+      border-top:1px solid var(--line);
+      padding:16px 18px 20px;
+      display:flex; flex-direction:column; gap:12px;
+    }
+    .totalRow{
+      display:flex; justify-content:space-between; align-items:center;
+      color:var(--muted); font-size:14px;
+    }
+    .totalRow strong{ color:var(--ink); font-size:16px; }
+    .checkout{
+      width:100%;
+      padding:14px 16px;
+      border-radius:999px;
+      border:0;
+      background:var(--ink);
+      color:#fff;
+      cursor:pointer;
+      font-size:14px;
+      letter-spacing:.02em;
+    }
+    .checkout:hover{ opacity:.92 }
+    .drawerNote{
+      margin:0;color:var(--muted);font-size:12px;line-height:1.6
+    }
+
+    /* Modal */
+    dialog{
+      border:0;
+      width:min(920px, 94vw);
+      border-radius:26px;
+      padding:0;
+      box-shadow: 0 34px 110px rgba(0,0,0,.25);
+    }
+    dialog::backdrop{ background:rgba(0,0,0,.35) }
+    .modal{
+      display:grid;
+      grid-template-columns: 1.1fr .9fr;
+      background:#fff;
+      min-height:520px;
+    }
+    .modalLeft{
+      background:linear-gradient(180deg,#fff, #f5f0e8);
+      border-right:1px solid var(--line);
+      padding:26px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+    }
+    .modalLeft img{
+      width:100%;
+      height:100%;
+      max-height:480px;
+      object-fit:contain;
+      border-radius:18px;
+    }
+    .modalRight{
+      padding:24px;
+      display:flex; flex-direction:column; gap:14px;
+    }
+    .modalTop{
+      display:flex; align-items:flex-start; justify-content:space-between; gap:12px;
+    }
+    .modalRight h3{
+      margin:0;
+      font-size:16px;
+      letter-spacing:.16em;
+      text-transform:uppercase;
+      line-height:1.35;
+    }
+    .modalRight p{
+      margin:0;
+      color:var(--muted);
+      line-height:1.75;
+      font-size:14px;
+    }
+    .modalMeta{
+      display:flex; gap:10px; flex-wrap:wrap;
+      margin-top:2px;
+    }
+    .tag{
+      border:1px solid var(--line);
+      border-radius:999px;
+      padding:9px 12px;
+      font-size:13px;
+      color:var(--muted);
+      background:rgba(0,0,0,.02);
+    }
+    .modalPrice{
+      margin-top:auto;
+      display:flex; align-items:center; justify-content:space-between;
+      gap:12px;
+      padding-top:14px;
+      border-top:1px solid var(--line);
+    }
+    .modalPrice strong{ font-size:18px; }
+    .modalBtns{ display:flex; gap:10px; flex-wrap:wrap; }
+    .ghost{
+      border:1px solid var(--line);
+      background:#fff;
+      padding:13px 16px;
+      border-radius:999px;
+      cursor:pointer;
+      font-size:14px;
+    }
+
+    /* Responsive */
+    @media (max-width: 980px){
+      .heroGrid{ grid-template-columns:1fr; }
+      .grid{ grid-template-columns: repeat(2, minmax(0,1fr)); }
+      h1{ font-size:44px; }
+      .modal{ grid-template-columns:1fr; }
+      .modalLeft{ border-right:0; border-bottom:1px solid var(--line); }
+    }
+    @media (max-width: 520px){
+      h1{ font-size:36px; }
+      .navlinks{ display:none; }
+      .grid{ grid-template-columns:1fr; }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="topbar">
+    <div class="wrap">
+      <div class="nav">
+        <a class="brand" href="#">
+          <div class="mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32" width="18" height="18" aria-hidden="true">
+              <circle cx="16" cy="16" r="12" fill="none" stroke="rgba(0,0,0,.55)" stroke-width="1.6"/>
+              <text x="16" y="20" text-anchor="middle" font-size="10" font-family="system-ui" fill="rgba(0,0,0,.78)">OD</text>
+            </svg>
+          </div>
+          OBJECT D’ART
+        </a>
+
+        <nav class="navlinks" aria-label="Primary">
+          <a href="#collections">Collections</a>
+          <a href="#pieces">Rings</a>
+          <a href="#cuffs">Cuffs</a>
+          <a href="#about">About</a>
+          <a href="ContactUs.html">Contact</a>
+
+        </nav>
+
+        <div class="actions">
+          <button class="pill" id="openCart" type="button" aria-label="Open cart">
+            Cart <span class="count" id="cartCount">0</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero" id="collections">
+      <div class="heroGrid">
+        <div class="heroCard">
+          <div class="kicker">Fine Jewelry • Minimal Edition</div>
+          <h1>Object-led. Light-caught. Quietly bold.</h1>
+          <p class="sub">
+            A clean storefront designed to let your pieces speak first. Spacious layout, strong typography, and simple shopping.
+          </p>
+          <div class="ctaRow">
+            <button class="btn primary" type="button"
+              onclick="document.querySelector('#pieces').scrollIntoView({behavior:'smooth'})">
+              Shop rings
+            </button>
+            <button class="btn" type="button"
+              onclick="document.querySelector('#cuffs').scrollIntoView({behavior:'smooth'})">
+              Shop cuffs
+            </button>
+            <button class="btn" type="button" onclick="openProduct(products[0].id)">Featured</button>
+          </div>
+          <div class="heroArt" aria-hidden="true"></div>
+        </div>
+
+        <aside class="sideCard" aria-label="Browse controls">
+          <div class="kicker">Browse</div>
+          <div class="searchRow">
+            <input id="search" class="search" placeholder="Search pavé, emerald, marquise, gold…" />
+            <button class="btn" type="button" id="clearSearch">Clear</button>
+          </div>
+
+          <div class="filters" aria-label="Filters">
+            <div class="chip" data-filter="all" data-active="true">All</div>
+            <div class="chip" data-filter="yellow">Yellow gold</div>
+            <div class="chip" data-filter="white">White gold</div>
+            <div class="chip" data-filter="rose">Rose gold</div>
+            <div class="chip" data-filter="pave">Pavé</div>
+          </div>
+
+          <p class="sub" style="margin-top:6px">
+            Search + filters apply to rings and cuffs.
+          </p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- RINGS -->
+    <section id="pieces">
+      <div class="sectionHead">
+        <div>
+          <h2>Rings</h2>
+          <p>Clean grid, real photos, and quick add-to-cart.</p>
+        </div>
+        <p id="resultCount"></p>
+      </div>
+      <div class="grid" id="grid"></div>
+    </section>
+
+    <!-- CUFFS -->
+    <section id="cuffs" style="margin-top:10px;">
+      <div class="sectionHead">
+        <div>
+          <h2>Cuffs</h2>
+          <p>Minimal cuff bracelets with a structured, modern feel.</p>
+        </div>
+        <p id="cuffsCount"></p>
+      </div>
+      <div class="grid" id="cuffsGrid"></div>
+    </section>
+
+    <section id="about" style="padding: 8px 0 78px;">
+      <div class="heroCard" style="padding:26px; min-height:auto;">
+        <div class="kicker">About</div>
+        <p class="sub" style="max-width:78ch;">
+          Object D’art is a minimal template for high-end jewelry. Replace copy, add sizing, connect Stripe, and you’re ready.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Cart Drawer -->
+  <div class="overlay" id="overlay"></div>
+  <aside class="drawer" id="drawer" aria-label="Cart drawer">
+    <div class="drawerHead">
+      <strong>Your Cart</strong>
+      <button class="x" id="closeCart" type="button" aria-label="Close cart">✕</button>
+    </div>
+    <div class="cartList" id="cartList"></div>
+    <div class="drawerFoot">
+      <div class="totalRow">
+        <span>Subtotal</span>
+        <strong id="subtotal">$0</strong>
+      </div>
+      <button class="checkout" type="button" onclick="goCheckout()">Checkout</button>
+      <p class="drawerNote">
+        Fill order info: name, phone, address, payment method.
+      </p>
+    </div>
+  </aside>
+
+  <!-- Product Modal -->
+  <dialog id="productDialog">
+    <div class="modal">
+      <div class="modalLeft" id="modalMedia"></div>
+      <div class="modalRight">
+        <div class="modalTop">
+          <div>
+            <div class="kicker" id="modalKicker">Piece</div>
+            <h3 id="modalTitle">—</h3>
+          </div>
+          <button class="x" type="button" id="closeModal" aria-label="Close">✕</button>
+        </div>
+
+        <p id="modalDesc"></p>
+        <div class="modalMeta" id="modalTags"></div>
+
+        <div class="modalPrice">
+          <strong id="modalPrice">$0</strong>
+          <div class="modalBtns">
+            <button class="btn primary" type="button" id="addToCartBtn">Add to cart</button>
+            <button class="ghost" type="button" onclick="document.getElementById('productDialog').close()">Continue</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <script>
+    const products = [
+      // RINGS
+      { id:"ring-1", type:"ring", name:"Marquise Cluster Band", metal:"Yellow gold", tags:["yellow","pave"], price:4800, desc:"A clustered marquise silhouette that reads soft, bright, and elegant from every angle.", image:"images/ring2.jpeg" },
+      { id:"ring-2", type:"ring", name:"Marquise Arc Eternity", metal:"Yellow gold", tags:["yellow","pave"], price:5200, desc:"A sculpted arc set with marquise stones and brilliant accents. Light-catching and refined.", image:"images/ring3.jpeg" },
+      { id:"ring-3", type:"ring", name:"Oval Halo Stack Band", metal:"Rose gold", tags:["rose","pave"], price:4100, desc:"Oval center details with pavé rows for a clean stacked look. Balanced, modern sparkle.", image:"images/ring4.jpeg" },
+      { id:"ring-4", type:"ring", name:"Emerald Halo Line Ring", metal:"White gold", tags:["white","pave"], price:5900, desc:"Emerald-cut halos in a delicate line. Crisp geometry with a soft luminous finish.", image:"images/ring5.jpeg" },
+
+      // CUFFS
+      { id:"cuff-1", type:"cuff", name:"Sculpt Cuff", metal:"Yellow gold", tags:["yellow"], price:7200, desc:"A clean cuff with softened edges and a high-polish finish.", image:"images/brace5.jpeg" },
+      { id:"cuff-2", type:"cuff", name:"Groove Cuff", metal:"White gold", tags:["white"], price:7800, desc:"Structured grooves with a crisp profile and modern feel.", image:"images/brace6.jpeg" },
+      { id:"cuff-3", type:"cuff", name:"Pavé Line Cuff", metal:"Rose gold", tags:["rose","pave"], price:8400, desc:"A refined cuff featuring a pavé line for subtle sparkle.", image:"images/brace3.jpeg" },
+      { id:"cuff-4", type:"cuff", name:"Signature Cuff", metal:"Yellow gold", tags:["yellow"], price:9200, desc:"A sleek cuff profile with minimal detailing.", image:"images/brace2.jpeg" }
+    ];
+
+    const $ = (sel) => document.querySelector(sel);
+
+    const ringsGrid = $("#grid");
+    const ringsCount = $("#resultCount");
+    const cuffsGrid = $("#cuffsGrid");
+    const cuffsCount = $("#cuffsCount");
+
+    let activeFilter = "all";
+    let searchTerm = "";
+
+    function money(n){
+      return n.toLocaleString("en-US", {style:"currency", currency:"USD", maximumFractionDigits:0});
+    }
+
+    function matches(p){
+      const s = searchTerm.trim().toLowerCase();
+      const inSearch = !s || (p.name + " " + p.metal + " " + p.tags.join(" ")).toLowerCase().includes(s);
+      const inFilter = activeFilter === "all" || p.tags.includes(activeFilter);
+      return inSearch && inFilter;
+    }
+
+    function renderSection(type, gridEl, countEl){
+      const visible = products.filter(p => p.type === type).filter(matches);
+      countEl.textContent = `${visible.length} ${type}${visible.length===1?"":"s"}`;
+
+      gridEl.innerHTML = visible.map(p => `
+        <article class="card" role="button" tabindex="0" aria-label="${p.name}" onclick="openProduct('${p.id}')">
+          <div class="img">
+            <img src="${p.image}" alt="${p.name}" loading="lazy" />
+          </div>
+          <div class="body">
+            <p class="name">${p.name}</p>
+            <div class="meta">
+              <span>${p.metal}</span>
+              <span class="price">${money(p.price)}</span>
+            </div>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function renderAll(){
+      renderSection("ring", ringsGrid, ringsCount);
+      renderSection("cuff", cuffsGrid, cuffsCount);
+    }
+
+    // Filters
+    document.querySelectorAll(".chip").forEach(chip=>{
+      chip.addEventListener("click", ()=>{
+        document.querySelectorAll(".chip").forEach(c=>c.dataset.active="false");
+        chip.dataset.active="true";
+        activeFilter = chip.dataset.filter;
+        renderAll();
+      });
+    });
+
+    // Search
+    $("#search").addEventListener("input", (e)=>{
+      searchTerm = e.target.value;
+      renderAll();
+    });
+    $("#clearSearch").addEventListener("click", ()=>{
+      searchTerm = "";
+      $("#search").value = "";
+      renderAll();
+    });
+
+    // Modal
+    const dlg = $("#productDialog");
+    $("#closeModal").addEventListener("click", ()=> dlg.close());
+
+    window.openProduct = function(id){
+      const p = products.find(x=>x.id===id);
+      if(!p) return;
+
+      $("#modalMedia").innerHTML = `<img src="${p.image}" alt="${p.name}" />`;
+      $("#modalKicker").textContent = (p.type === "cuff") ? "Cuff" : "Ring";
+      $("#modalTitle").textContent = p.name;
+      $("#modalDesc").textContent = p.desc;
+
+      $("#modalTags").innerHTML = [
+        `<span class="tag">${p.metal}</span>`,
+        ...p.tags.map(t=>{
+          if(t === "pave") return `<span class="tag">Pavé</span>`;
+          if(t === "yellow") return `<span class="tag">Yellow gold</span>`;
+          if(t === "white") return `<span class="tag">White gold</span>`;
+          if(t === "rose") return `<span class="tag">Rose gold</span>`;
+          return `<span class="tag">${t}</span>`;
+        })
+      ].join("");
+
+      $("#modalPrice").textContent = money(p.price);
+
+      $("#addToCartBtn").onclick = ()=> {
+        addToCart(p.id, 1);
+        dlg.close();
+        openCart();
+      };
+
+      dlg.showModal();
+    };
+
+    // ===== CART + CHECKOUT (LOCALSTORAGE) =====
+    const CART_KEY = "od_cart_v1"; // stores {id: qty}
+    const overlay = $("#overlay");
+    const drawer = $("#drawer");
+    const cartList = $("#cartList");
+    const cartCount = $("#cartCount");
+    const subtotal = $("#subtotal");
+
+    let cart = loadCart();
+
+    function loadCart(){
+      try{
+        const raw = localStorage.getItem(CART_KEY);
+        return raw ? JSON.parse(raw) : {};
+      }catch{
+        return {};
+      }
+    }
+    function saveCart(){
+      localStorage.setItem(CART_KEY, JSON.stringify(cart));
+    }
+
+    function openCart(){
+      overlay.classList.add("show");
+      drawer.classList.add("show");
+      renderCart();
+    }
+    function closeCart(){
+      overlay.classList.remove("show");
+      drawer.classList.remove("show");
+    }
+    $("#openCart").addEventListener("click", openCart);
+    $("#closeCart").addEventListener("click", closeCart);
+    overlay.addEventListener("click", closeCart);
+
+    function addToCart(id, qty){
+      cart[id] = (cart[id] || 0) + qty;
+      if(cart[id] <= 0) delete cart[id];
+      saveCart();
+      renderCartBadge();
+      renderCart();
+    }
+
+    function renderCartBadge(){
+      let totalQty = 0;
+      for(const id in cart) totalQty += cart[id];
+      cartCount.textContent = totalQty;
+    }
+
+    function renderCart(){
+      const items = Object.entries(cart)
+        .map(([id, qty]) => ({ p: products.find(x=>x.id===id), qty }))
+        .filter(x=>x.p);
+
+      if(items.length === 0){
+        cartList.innerHTML = `
+          <div class="heroCard" style="padding:16px; box-shadow:none; min-height:auto;">
+            <div class="kicker">Empty</div>
+            <p class="sub" style="margin-top:8px;">Your cart is empty. Add a piece to continue.</p>
+          </div>
+        `;
+        subtotal.textContent = money(0);
+        return;
+      }
+
+      cartList.innerHTML = items.map(({p, qty})=>`
+        <div class="cartItem">
+          <div class="mini">
+            <img src="${p.image}" alt="${p.name}" loading="lazy" />
+          </div>
+          <div class="ciMain">
+            <div class="t">${p.name}</div>
+            <div class="ciRow">
+              <div class="s">${p.metal} • <span style="color:var(--ink);font-weight:800">${money(p.price)}</span></div>
+              <div class="qty" aria-label="Quantity controls">
+                <button type="button" onclick="addToCart('${p.id}', -1)" aria-label="Decrease">–</button>
+                <span style="min-width:20px;text-align:center;font-size:14px;">${qty}</span>
+                <button type="button" onclick="addToCart('${p.id}', 1)" aria-label="Increase">+</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      `).join("");
+
+      const sum = items.reduce((acc,{p,qty}) => acc + p.price*qty, 0);
+      subtotal.textContent = money(sum);
+      renderCartBadge();
+    }
+
+    window.goCheckout = function(){
+      const hasItems = Object.keys(cart).length > 0;
+      if(!hasItems){
+        alert("Your cart is empty.");
+        return;
+      }
+      window.location.href = "checkout.html";
+    };
+
+    // Init
+    renderAll();
+    renderCartBadge();
+  </script>
+</body>
+</html>

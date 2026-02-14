@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Checkout — Object D’art</title>
+
+  <style>
+    :root{
+      --bg:#fbfaf7; --ink:#101010; --muted:#666; --card:#fff;
+      --line:rgba(0,0,0,.10); --shadow:0 12px 34px rgba(0,0,0,.07);
+      --radius:22px; --max:1100px;
+    }
+    *{ box-sizing:border-box }
+    body{ margin:0; font-family: ui-sans-serif, system-ui; background:var(--bg); color:var(--ink); }
+    a{ color:inherit; text-decoration:none }
+    .wrap{ max-width:var(--max); margin:0 auto; padding:20px 22px 70px; }
+    .top{ display:flex; align-items:center; justify-content:space-between; gap:12px; padding:10px 0 18px; }
+    .brand{ letter-spacing:.18em; text-transform:uppercase; font-weight:800; font-size:13px; }
+    .pill{ border:1px solid var(--line); background:#fff; border-radius:999px; padding:12px 14px; font-size:14px; }
+    .grid{ display:grid; grid-template-columns: 1.05fr .95fr; gap:16px; }
+    @media(max-width:980px){ .grid{ grid-template-columns:1fr; } }
+    .card{ background:var(--card); border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow); padding:18px; }
+    h1{ margin:0; font-size:18px; letter-spacing:.14em; text-transform:uppercase; }
+    .kicker{ font-size:12px; letter-spacing:.26em; text-transform:uppercase; color:var(--muted); }
+    label{ display:block; font-size:13px; color:var(--muted); margin-top:12px; }
+    input, textarea{
+      width:100%; margin-top:8px; border:1px solid var(--line);
+      border-radius:14px; padding:12px 12px; outline:none; background:#fff;
+      font-size:14px;
+    }
+    .two{ display:grid; grid-template-columns: 1fr 1fr; gap:12px; }
+    @media(max-width:520px){ .two{ grid-template-columns:1fr; } }
+    fieldset{ border:1px solid var(--line); border-radius:16px; padding:12px; margin-top:14px; }
+    legend{ padding:0 8px; color:var(--muted); font-size:13px; }
+    .radio{ display:flex; align-items:center; gap:10px; padding:8px 6px; font-size:14px; color:var(--ink); }
+    .btn{
+      width:100%; border:0; border-radius:999px; padding:14px 16px;
+      background:var(--ink); color:#fff; cursor:pointer; margin-top:14px;
+      font-size:14px;
+    }
+    .btn:hover{ opacity:.92 }
+    .mini{ display:flex; justify-content:space-between; gap:12px; padding:10px 0; border-bottom:1px solid var(--line); font-size:14px; color:var(--muted); }
+    .row{ display:flex; justify-content:space-between; color:var(--muted); font-size:14px; margin-top:10px; }
+    .row strong{ color:var(--ink); }
+    .err{ margin-top:10px; color:#b00020; font-size:13px; }
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <div class="brand">OBJECT D’ART</div>
+        <h1>Checkout</h1>
+      </div>
+      <a class="pill" href="index.html">← Back</a>
+    </div>
+
+    <div id="empty" class="card" hidden>
+      <div class="kicker">Empty cart</div>
+      <p style="margin:10px 0 0; color:var(--muted); line-height:1.7;">
+        Your cart is empty. Please add items and try again.
+      </p>
+      <p style="margin:14px 0 0;"><a class="pill" href="index.html">Go to shop</a></p>
+    </div>
+
+    <div id="content" class="grid" hidden>
+      <form id="orderForm" class="card"
+        action="https://formsubmit.co/afiamahmud28@gmail.com"
+        method="POST">
+
+        <div class="kicker">Order information</div>
+
+        <label>Full name *
+          <input name="name" required placeholder="Your name" />
+        </label>
+
+        <label>Phone number *
+          <input name="phone" required placeholder="01XXXXXXXXX" inputmode="tel" />
+        </label>
+
+        <label>Address *
+          <input name="address" required placeholder="House, road, area" />
+        </label>
+
+        <div class="two">
+          <label>City *
+            <input name="city" required placeholder="Dhaka" />
+          </label>
+          <label>Postal code
+            <input name="postcode" placeholder="Optional" />
+          </label>
+        </div>
+
+        <label>Notes (optional)
+          <textarea name="notes" rows="3" placeholder="Any note?"></textarea>
+        </label>
+
+        <fieldset>
+          <legend>Payment method *</legend>
+          <label class="radio"><input type="radio" name="payment" value="Cash on Delivery" required /> Cash on Delivery</label>
+          <label class="radio"><input type="radio" name="payment" value="bKash (Manual)" required /> bKash (Manual)</label>
+          <label class="radio"><input type="radio" name="payment" value="Nagad (Manual)" required /> Nagad (Manual)</label>
+        </fieldset>
+
+        <button class="btn" type="submit">Place order</button>
+        <div id="err" class="err"></div>
+
+        <!-- FormSubmit options -->
+        <input type="hidden" name="_captcha" value="false">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_next" value="success.html">
+
+        <!-- Our order info (goes into email) -->
+        <input type="hidden" name="Order_ID" id="orderIdField">
+        <input type="hidden" name="_subject" id="subjectField" value="New Jewelry Order - Object D'art">
+        <input type="hidden" name="Order_Details" id="orderDetailsField">
+      </form>
+
+      <aside class="card">
+        <div class="kicker">Summary</div>
+        <div id="summary"></div>
+        <div class="row"><span>Subtotal</span><strong id="sub">$0</strong></div>
+        <div class="row"><span>Delivery</span><strong id="del">$0</strong></div>
+        <div class="row" style="font-size:15px;"><span>Total</span><strong id="tot">$0</strong></div>
+      </aside>
+    </div>
+  </div>
+
+  <script>
+    const CART_KEY  = "od_cart_v1";
+    const ORDER_KEY = "od_last_order_v1";
+
+    // Must match index.html products (id + name + price)
+    const products = [
+      { id:"ring-1", name:"Marquise Cluster Band", price:4800 },
+      { id:"ring-2", name:"Marquise Arc Eternity", price:5200 },
+      { id:"ring-3", name:"Oval Halo Stack Band", price:4100 },
+      { id:"ring-4", name:"Emerald Halo Line Ring", price:5900 },
+      { id:"cuff-1", name:"Sculpt Cuff", price:7200 },
+      { id:"cuff-2", name:"Groove Cuff", price:7800 },
+      { id:"cuff-3", name:"Pavé Line Cuff", price:8400 },
+      { id:"cuff-4", name:"Signature Cuff", price:9200 }
+    ];
+
+    function money(n){
+      return n.toLocaleString("en-US", {style:"currency", currency:"USD", maximumFractionDigits:0});
+    }
+
+    function loadCart(){
+      try{
+        const raw = localStorage.getItem(CART_KEY);
+        return raw ? JSON.parse(raw) : {};
+      }catch{ return {}; }
+    }
+
+    function calc(items){
+      const subtotal = items.reduce((acc, it) => acc + it.price * it.qty, 0);
+      const delivery = 0; // change if needed
+      const total = subtotal + delivery;
+      return { subtotal, delivery, total };
+    }
+
+    const cart = loadCart();
+    const ids = Object.keys(cart);
+
+    const empty = document.getElementById("empty");
+    const content = document.getElementById("content");
+
+    if(ids.length === 0){
+      empty.hidden = false;
+    } else {
+      content.hidden = false;
+
+      const items = ids.map(id => {
+        const p = products.find(x=>x.id===id);
+        if(!p) return null;
+        return { id, name:p.name, price:p.price, qty: cart[id] };
+      }).filter(Boolean);
+
+      document.getElementById("summary").innerHTML = items.map(i => `
+        <div class="mini">
+          <span>${i.name} × ${i.qty}</span>
+          <strong>${money(i.price * i.qty)}</strong>
+        </div>
+      `).join("");
+
+      const totals = calc(items);
+      document.getElementById("sub").textContent = money(totals.subtotal);
+      document.getElementById("del").textContent = money(totals.delivery);
+      document.getElementById("tot").textContent = money(totals.total);
+
+      // Fill order details (included in email)
+      const orderDetailsField = document.getElementById("orderDetailsField");
+      orderDetailsField.value =
+        items.map(i => `${i.name} × ${i.qty} = ${money(i.price * i.qty)}`).join("\n") +
+        `\n\nSubtotal: ${money(totals.subtotal)}\nDelivery: ${money(totals.delivery)}\nTotal: ${money(totals.total)}`;
+
+      const form = document.getElementById("orderForm");
+      const err = document.getElementById("err");
+
+      form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        err.textContent = "";
+
+        // ✅ stop double submit
+        if (form.dataset.submitting === "1") return;
+        form.dataset.submitting = "1";
+
+        const btn = form.querySelector('button[type="submit"]');
+        const oldBtnText = btn.textContent;
+        btn.disabled = true;
+        btn.textContent = "Placing order...";
+
+        try {
+          const data = Object.fromEntries(new FormData(form).entries());
+
+          // Phone validation (Bangladesh)
+          const phone = String(data.phone || "").trim();
+          if(!/^(\+8801\d{9}|01\d{9})$/.test(phone)){
+            err.textContent = "Please enter a valid phone number (01833335794).";
+            return;
+          }
+
+          // Create Order ID
+          const orderId = "OD-" + Date.now();
+          document.getElementById("orderIdField").value = orderId;
+          document.getElementById("subjectField").value = `New Jewelry Order #${orderId} - Object D'art`;
+
+          // Save order locally (for success.html)
+          const order = {
+            id: orderId,
+            createdAt: new Date().toISOString(),
+            customer: {
+              name: (data.name||"").trim(),
+              phone,
+              address: (data.address||"").trim(),
+              city: (data.city||"").trim(),
+              postcode: (data.postcode||"").trim(),
+              notes: (data.notes||"").trim()
+            },
+            payment: data.payment,
+            items,
+            totals
+          };
+          localStorage.setItem(ORDER_KEY, JSON.stringify(order));
+
+          // Send email via FormSubmit AJAX
+          const endpoint = "https://formsubmit.co/ajax/afiamahmud28@gmail.com";
+          const payload = Object.fromEntries(new FormData(form).entries());
+
+          const res = await fetch(endpoint, {
+            method: "POST",
+            headers: { "Content-Type": "application/json", "Accept": "application/json" },
+            body: JSON.stringify(payload)
+          });
+
+          if(!res.ok){
+            err.textContent = "FormSubmit limit reached. Please try again later.";
+            return;
+          }
+
+          // Success
+          localStorage.removeItem(CART_KEY);
+          window.location.href = "success.html";
+        } catch (ex) {
+          err.textContent = "Could not send order email. Please try again.";
+        } finally {
+          form.dataset.submitting = "0";
+          btn.disabled = false;
+          btn.textContent = oldBtnText;
+        }
+      });
+    }
+  </script>
+</body>
+</html>

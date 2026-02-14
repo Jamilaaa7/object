@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Contact — Object D’art</title>
+
+  <style>
+    :root{
+      --bg:#fbfaf7; --ink:#101010; --muted:#666; --card:#fff;
+      --line:rgba(0,0,0,.10); --shadow:0 12px 34px rgba(0,0,0,.07);
+      --radius:22px; --max:980px;
+    }
+    *{ box-sizing:border-box }
+    body{ margin:0; font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial; background:var(--bg); color:var(--ink); }
+    a{ color:inherit; text-decoration:none }
+    .wrap{ max-width:var(--max); margin:0 auto; padding:20px 22px 70px; }
+    .top{ display:flex; align-items:center; justify-content:space-between; gap:12px; padding:10px 0 18px; }
+    .brand{ letter-spacing:.18em; text-transform:uppercase; font-weight:800; font-size:13px; }
+    .pill{ border:1px solid var(--line); background:#fff; border-radius:999px; padding:12px 14px; font-size:14px; display:inline-block; }
+    .card{ background:var(--card); border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow); padding:18px; }
+    h1{ margin:0; font-size:18px; letter-spacing:.14em; text-transform:uppercase; }
+    .kicker{ font-size:12px; letter-spacing:.26em; text-transform:uppercase; color:var(--muted); margin-top:2px; }
+    .sub{ margin:10px 0 0; color:var(--muted); line-height:1.7; font-size:14px; }
+    label{ display:block; font-size:13px; color:var(--muted); margin-top:12px; }
+    input, textarea{
+      width:100%; margin-top:8px; border:1px solid var(--line);
+      border-radius:14px; padding:12px 12px; outline:none; background:#fff;
+      font-size:14px;
+    }
+    .btn{
+      width:max-content; border:0; border-radius:999px; padding:14px 16px;
+      background:var(--ink); color:#fff; cursor:pointer; margin-top:14px;
+      font-size:14px;
+    }
+    .btn:hover{ opacity:.92 }
+    .msg{ margin-top:12px; font-size:14px; color:var(--muted); line-height:1.6; }
+    .err{ color:#b00020; }
+    .ok{ color:#0b6b2d; }
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <div class="brand">OBJECT D’ART</div>
+        <h1>Contact</h1>
+      </div>
+      <a class="pill" href="index.html">← Back</a>
+    </div>
+
+    <div class="card">
+      <div class="kicker">Contact us</div>
+      <p class="sub">Send a message and we’ll get back to you as soon as possible.</p>
+
+      <form 
+  action="https://formsubmit.co/afiamahmud28@gmail.com" 
+  method="POST">
+
+  <label>Full name *
+    <input name="name" required placeholder="Your name" />
+  </label>
+
+  <label>Email *
+    <input type="email" name="_replyto" required placeholder="Enter your email" />
+  </label>
+
+  <label>Message *
+    <textarea name="message" required placeholder="Write your message"></textarea>
+  </label>
+
+  <button type="submit">Send Message</button>
+
+  <!-- FormSubmit settings -->
+  <input type="hidden" name="_subject" value="New Contact Message - Object D'art">
+  <input type="hidden" name="_captcha" value="false">
+  <input type="hidden" name="_template" value="table">
+  <input type="hidden" name="_next" value="contact-success.html">
+</form>
+
+    </div>
+  </div>
+
+  <script>
+  const form = document.getElementById("contactForm");
+  const msg = document.getElementById("formMsg");
+
+  function show(text, type){
+    msg.style.display = "block";
+    msg.className = "msg " + (type || "");
+    msg.textContent = text;
+  }
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+
+    if(form.dataset.submitting === "1") return;
+    form.dataset.submitting = "1";
+
+    msg.style.display = "none";
+    msg.className = "msg";
+    msg.textContent = "";
+
+    const btn = form.querySelector('button[type="submit"]');
+    const old = btn.textContent;
+    btn.disabled = true;
+    btn.textContent = "Sending...";
+
+    try{
+      const fd = new FormData(form);
+
+      // Optional BD phone validation if user entered phone
+      const phone = String(fd.get("phone") || "").trim();
+      if(phone && !/^(\+8801\d{9}|01\d{9})$/.test(phone)){
+        show("Please enter a valid phone number (01833335794) or leave it empty.", "err");
+        return;
+      }
+
+      const endpoint = "https://formsubmit.co/ajax/afiamahmud28@gmail.com";
+      const payload = Object.fromEntries(fd.entries());
+
+      const res = await fetch(endpoint, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "Accept": "application/json" },
+        body: JSON.stringify(payload)
+      });
+
+      // ✅ Read response body for debugging
+      const json = await res.json().catch(() => null);
+
+      if(!res.ok){
+        show("❌ FormSubmit blocked the message (maybe rate limit). Try again later.", "err");
+        console.log("FormSubmit error:", res.status, json);
+        return;
+      }
+
+      show("✅ Message submitted. If you don't receive it, check Spam/Promotions and confirm FormSubmit activation email.", "ok");
+      console.log("FormSubmit success:", json);
+
+      form.reset();
+    }catch(err){
+      show("❌ Could not send message. Please try again.", "err");
+      console.log("Send failed:", err);
+    }finally{
+      form.dataset.submitting = "0";
+      btn.disabled = false;
+      btn.textContent = old;
+    }
+  });
+</script>
+</body>
+</html>
